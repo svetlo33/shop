@@ -5,15 +5,25 @@ x-app: &app
   build: ./app
   environment: &app-env
     DATABASE_URL: postgresql://shop:shop@postgres:5432/shop
-    REDIS_URL: redis://redis:6379/0
+    REDIS_URL: redis://172.30.0.11:6379
     CACHE_ENABLED: ${CACHE_ENABLED:-1}   # 1 — кэш включён (можно переопределить при запуске)
   depends_on:
     postgres:
       condition: service_healthy
-    redis:
-      condition: service_healthy
+    redis-init:
+      condition: service_completed_successfully
   mem_limit: 200m
   cpus: 0.5
+  restart: on-failure
+  networks: [backend]
+
+# Шаблон узла Redis Cluster
+x-redis-node: &redis-node
+  image: redis:7.4-alpine
+  command: redis-server /usr/local/etc/redis/redis.conf
+  volumes:
+    - ./redis/redis.conf:/usr/local/etc/redis/redis.conf:ro
+  mem_limit: 64m
   restart: on-failure
 
 services:
@@ -24,42 +34,60 @@ services:
       POSTGRES_PASSWORD: shop
       POSTGRES_DB: shop
     ports:
-      - "5432:5432"          # чтобы приложение на компьютере могло подключиться
+      - "5432:5432"
     volumes:
-      - pgdata:/var/lib/postgresql/data              # данные БД переживут перезапуск
-      - ./db/init:/docker-entrypoint-initdb.d:ro     # схема и тестовые данные
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
     shm_size: 256m
     mem_limit: 512m
     healthcheck:
-      # база готова, когда отвечает по TCP (после загрузки данных)
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U shop -d shop"]
       interval: 5s
       timeout: 3s
       retries: 30
       start_period: 30s
+    networks: [backend]
 
-  redis:
+  # --- Redis Cluster: 6 узлов с постоянными адресами ---
+  redis-1:
+    <<: *redis-node
+    networks: { backend: { ipv4_address: 172.30.0.11 } }
+
+  # Сделайте сами (Лаб 4): узлы redis-2 … redis-6
+  redis-2:
+    <<: *redis-node
+    networks: { backend: { ipv4_address: 172.30.0.12 } }
+
+  redis-3:
+    <<: *redis-node
+    networks: { backend: { ipv4_address: 172.30.0.13 } }
+
+  redis-4:
+    <<: *redis-node
+    networks: { backend: { ipv4_address: 172.30.0.14 } }
+
+  redis-5:
+    <<: *redis-node
+    networks: { backend: { ipv4_address: 172.30.0.15 } }
+
+  redis-6:
+    <<: *redis-node
+    networks: { backend: { ipv4_address: 172.30.0.16 } }
+
+  # Одноразовый контейнер: собирает кластер и завершается
+  redis-init:
     image: redis:7.4-alpine
-    # 48 МБ памяти, вытеснение старых ключей, без сохранения на диск
-    command: >
-      redis-server
-      --maxmemory 48mb
-      --maxmemory-policy allkeys-lru
-      --save ""
-      --appendonly no
-    mem_limit: 64m
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 3s
-      timeout: 2s
-      retries: 20
+    volumes:
+      - ./redis/init-cluster.sh:/init-cluster.sh:ro
+    command: sh /init-cluster.sh
+    depends_on: [redis-1, redis-2, redis-3, redis-4, redis-5, redis-6]
+    restart: "no"
+    networks: [backend]
 
-  # Порт наружу у воркеров не открываем — доступ только через балансировщик
   app1:
     <<: *app
     environment: { <<: *app-env, INSTANCE_NAME: app1 }
 
-  # --- Сделайте сами (Лаб 2): ещё два воркера ---
   app2:
     <<: *app
     environment: { <<: *app-env, INSTANCE_NAME: app2 }
@@ -76,14 +104,25 @@ services:
       - "8080:80"
     depends_on: [app1, app2, app3]
     mem_limit: 64m
+    networks: [backend]
 
   k6:
     image: grafana/k6:latest
     profiles: ["test"]
     environment:
-      BASE_URL: http://lb     # изнутри сети Docker — по имени сервиса
+      BASE_URL: http://lb
     volumes:
       - ./k6:/scripts:ro
+    networks: [backend]
 
 volumes:
   pgdata:
+
+networks:
+  backend:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/16
+          # Адреса остальным контейнерам выдаются только из 172.30.1.x,
+          # чтобы не занять постоянные адреса узлов Redis
+          ip_range: 172.30.1.0/24
