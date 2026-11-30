@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мини-магазин</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Мини-магазин</h1>
+    <p>Витрина: edge (CDN) → Nginx → app1..3 → Redis / PostgreSQL</p>
+  </header>
+
+  <main>
+    <div class="controls">
+      <label for="category">Категория:</label>
+      <select id="category"></select>
+      <button id="reload">Обновить</button>
+    </div>
+
+    <!-- Заголовки последнего ответа сервера -->
+    <div class="headers" id="headers">Заголовки ответа появятся после первого запроса</div>
+
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Название</th><th>Цена, ₸</th><th>Остаток</th><th></th></tr>
+      </thead>
+      <tbody id="products"></tbody>
+    </table>
+    <div id="message"></div>
+  </main>
+
+  <script>
+    const select = document.getElementById('category');
+    const tbody = document.getElementById('products');
+    const headersBox = document.getElementById('headers');
+    const message = document.getElementById('message');
+
+    // Категории 1–50
+    for (let i = 1; i <= 50; i++) {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = 'Категория ' + i;
+      select.appendChild(opt);
+    }
+
+    function showHeaders(res, label) {
+      const h = (name) => res.headers.get(name) || '—';
+      headersBox.textContent =
+        label + ' → HTTP ' + res.status + '\n' +
+        'X-Cache-Status: ' + h('X-Cache-Status') + '   (edge / CDN)\n' +
+        'X-Cache:        ' + h('X-Cache') + '   (Redis в приложении)\n' +
+        'X-Instance:     ' + h('X-Instance') + '   (какой воркер ответил)';
+    }
+
+    function setMessage(text, ok) {
+      message.textContent = text;
+      message.className = ok ? 'ok' : 'err';
+    }
+
+    async function loadProducts() {
+      const cat = select.value;
+      const url = '/products?category_id=' + cat + '&limit=20';
+      try {
+        const res = await fetch(url);
+        showHeaders(res, 'GET ' + url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const items = await res.json();
+        tbody.innerHTML = '';
+        for (const p of items) {
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td>' + p.id + '</td>' +
+            '<td></td>' +
+            '<td class="num">' + Number(p.price).toFixed(2) + '</td>' +
+            '<td class="num">' + p.stock + '</td>' +
+            '<td><button class="buy">Купить</button></td>';
+          tr.children[1].textContent = p.name;   // textContent — без HTML-инъекций
+          tr.querySelector('button').addEventListener('click', () => buy(p.id));
+          tbody.appendChild(tr);
+        }
+      } catch (e) {
+        setMessage('Не удалось загрузить товары: ' + e.message, false);
+      }
+    }
+
+    async function buy(productId) {
+      try {
+        const res = await fetch('/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ product_id: productId, quantity: 1 }),
+        });
+        showHeaders(res, 'POST /orders');
+        const data = await res.json();
+        if (res.ok) {
+          setMessage('Заказ №' + data.id + ' принят, статус: ' + data.status, true);
+        } else {
+          setMessage('Ошибка заказа: ' + (data.detail || res.status), false);
+        }
+      } catch (e) {
+        setMessage('Ошибка сети: ' + e.message, false);
+      }
+    }
+
+    select.addEventListener('change', loadProducts);
+    document.getElementById('reload').addEventListener('click', loadProducts);
+    loadProducts();
+  </script>
+</body>
+</html>
