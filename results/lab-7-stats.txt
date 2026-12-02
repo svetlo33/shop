@@ -1,0 +1,18 @@
+CONTAINER ID   NAME                       CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+d0d37ded99cc   shop-k6-run-9702bedc6529   9.42%     29.95MiB / 15.53GiB   0.19%     7.59MB / 1.64MB   0B / 0B           20
+eb325b5524e2   shop-lb-1                  3.82%     18.47MiB / 64MiB      28.86%    9.3MB / 10MB      0B / 4.1kB        21
+747b65aeafdb   shop-consumer-1            1.22%     27.13MiB / 128MiB     21.20%    272kB / 319kB     0B / 0B           2
+29991624205b   shop-app2-1                9.26%     60.52MiB / 200MiB     30.26%    4.1MB / 4.35MB    0B / 0B           2
+bd2471ed44a7   shop-app1-1                10.26%    60.23MiB / 200MiB     30.12%    4.08MB / 4.29MB   0B / 0B           2
+d6d5fc6e883d   shop-app3-1                10.81%    61.48MiB / 200MiB     30.74%    3.99MB / 4.24MB   0B / 0B           2
+6b76bb8f03c8   shop-pgbouncer-1           1.93%     9.133MiB / 64MiB      14.27%    6.18MB / 6.1MB    0B / 0B           1
+c95943d01c5b   shop-pg-replica2-1         2.82%     136.4MiB / 384MiB     35.53%    194MB / 1.72MB    90.1kB / 431MB    8
+f671d04635b0   shop-pg-replica1-1         3.13%     135.7MiB / 384MiB     35.34%    192MB / 1.7MB     16.4kB / 450MB    8
+50da84a5aa73   shop-redis-5-1             0.34%     5.656MiB / 64MiB      8.84%     1.33MB / 953kB    0B / 57.3kB       6
+30e9a6718d4a   shop-pg-primary-1          2.58%     276.5MiB / 384MiB     72.01%    1.74MB / 384MB    16.7MB / 905MB    11
+235e1c2d3373   shop-rabbitmq-1            1.16%     127.5MiB / 256MiB     49.82%    155kB / 146kB     20.5kB / 3.74MB   64
+cf1104fbacf7   shop-redis-3-1             0.75%     6.293MiB / 64MiB      9.83%     1.73MB / 2.74MB   0B / 49.2kB       6
+61936ab23f69   shop-redis-4-1             0.37%     5.613MiB / 64MiB      8.77%     1.28MB / 958kB    0B / 57.3kB       6
+7cdcd92785be   shop-redis-6-1             0.37%     5.664MiB / 64MiB      8.85%     1.33MB / 992kB    0B / 57.3kB       6
+2fbe4744f358   shop-redis-1-1             0.84%     6.453MiB / 64MiB      10.08%    1.95MB / 4.88MB   0B / 69.6kB       6
+343185fffa33   shop-redis-2-1             0.82%     5.898MiB / 64MiB      9.22%     1.73MB / 2.75MB   0B / 53.2kB       6

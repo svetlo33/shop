@@ -1,0 +1,4 @@
+CONTAINER ID   NAME                       CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+5c95a3db3a71   shop-k6-run-7e34b6373bd8   16.61%    27.89MiB / 3.787GiB   0.72%     7.21MB / 2.02MB   0B / 0B          12
+1d58793118a8   shop-app-1                 42.11%    48.05MiB / 200MiB     24.02%    9.1MB / 9.61MB    0B / 0B          3
+d804b06c1117   shop-postgres-1            435.21%   138.3MiB / 512MiB     27.01%    2.32MB / 6.81MB   2.33MB / 422kB   18

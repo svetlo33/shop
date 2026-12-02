@@ -1,0 +1,15 @@
+CONTAINER ID   NAME                       CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+143f3a3e2d03   shop-k6-run-9b29547eb450   30.18%    28.24MiB / 3.787GiB   0.73%     9.14MB / 1.96MB   0B / 0B           11
+83370ff10d6d   shop-lb-1                  15.64%    7.113MiB / 64MiB      11.11%    11.2MB / 11.7MB   0B / 4.1kB        7
+ee0491fd9ae4   shop-app2-1                45.04%    60.62MiB / 200MiB     30.31%    6.56MB / 6.83MB   1.03MB / 0B       2
+061ab23be787   shop-app1-1                50.55%    59.82MiB / 200MiB     29.91%    6.02MB / 6.35MB   0B / 0B           3
+4141362a7107   shop-app3-1                0.15%     56.75MiB / 200MiB     28.38%    104kB / 5.12kB    762kB / 0B        2
+2cd3f1b55e09   shop-consumer-1            1.89%     28.16MiB / 128MiB     22.00%    254kB / 211kB     1.03MB / 0B       3
+31ed6848000f   shop-redis-1-1             2.39%     5.977MiB / 64MiB      9.34%     2.38MB / 6.47MB   0B / 81.9kB       6
+a90f672fe685   shop-rabbitmq-1            2.75%     139.8MiB / 256MiB     54.61%    185kB / 171kB     0B / 2.55MB       36
+8d1999a6cbb4   shop-redis-6-1             1.08%     5.566MiB / 64MiB      8.70%     1.55MB / 1.18MB   0B / 73.7kB       6
+626a0fd1ce2f   shop-redis-2-1             5.41%     5.551MiB / 64MiB      8.67%     2.11MB / 3.42MB   0B / 69.6kB       6
+ed695da354a0   shop-redis-3-1             1.80%     5.484MiB / 64MiB      8.57%     2.08MB / 3.41MB   0B / 73.7kB       6
+bea78e85d519   shop-postgres-1            32.62%    99.44MiB / 512MiB     19.42%    1.43MB / 2.63MB   2.77MB / 9.33MB   23
+c07474ce4b8e   shop-redis-5-1             0.81%     5.598MiB / 64MiB      8.75%     1.61MB / 1.15MB   0B / 53.2kB       6
+8f94ddc61358   shop-redis-4-1             0.79%     5.254MiB / 64MiB      8.21%     1.53MB / 1.14MB   0B / 61.4kB       6

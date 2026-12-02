@@ -1,0 +1,17 @@
+CONTAINER ID   NAME                       CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+5534b9b8cc5f   shop-k6-run-f0b63721bba5   32.00%    27.86MiB / 3.787GiB   0.72%     8.84MB / 1.9MB    0B / 0B          12
+66d41edc1b5a   shop-lb-1                  14.08%    7.457MiB / 64MiB      11.65%    10.8MB / 11.4MB   4.1kB / 8.19kB   7
+54bf376feb68   shop-app2-1                32.32%    58.92MiB / 200MiB     29.46%    4.22MB / 4.42MB   0B / 0B          2
+2bb7b85f8d93   shop-app3-1                32.54%    59.74MiB / 200MiB     29.87%    4.2MB / 4.43MB    0B / 0B          2
+4a81212f832f   shop-app1-1                35.02%    61.01MiB / 200MiB     30.51%    4.17MB / 4.42MB   1.92MB / 0B      2
+7657b7364710   shop-consumer-1            5.09%     27.89MiB / 128MiB     21.79%    250kB / 210kB     827kB / 0B       2
+eb030b1e41da   shop-pg-replica2-1         20.00%    127.5MiB / 384MiB     33.19%    152MB / 2.96MB    10.6MB / 189MB   11
+0152e9e1bd80   shop-pg-replica1-1         18.61%    135.1MiB / 384MiB     35.19%    170MB / 2.29MB    19.6MB / 217MB   11
+a30c597a254a   shop-rabbitmq-1            3.70%     124.3MiB / 256MiB     48.55%    183kB / 168kB     401kB / 2.04MB   36
+8c97975f7d13   shop-redis-2-1             2.52%     5.266MiB / 64MiB      8.23%     2.27MB / 3.67MB   0B / 57.3kB      6
+3015fd2a4c27   shop-redis-3-1             2.16%     5.188MiB / 64MiB      8.11%     2.23MB / 3.32MB   0B / 61.4kB      6
+34b44d0c5eb4   shop-redis-4-1             1.11%     5.422MiB / 64MiB      8.47%     1.71MB / 1.36MB   0B / 53.2kB      6
+f58bbf753e84   shop-redis-1-1             3.17%     5.707MiB / 64MiB      8.92%     2.54MB / 5.78MB   0B / 81.9kB      6
+bfd9e2ae4786   shop-pg-primary-1          13.03%    186.8MiB / 384MiB     48.65%    3.57MB / 321MB    34.2MB / 759MB   19
+fc8c1830be42   shop-redis-6-1             0.94%     5.477MiB / 64MiB      8.56%     1.76MB / 1.39MB   0B / 57.3kB      6
+3b9a3f131fe0   shop-redis-5-1             0.80%     5.332MiB / 64MiB      8.33%     1.76MB / 1.35MB   0B / 45.1kB      6
